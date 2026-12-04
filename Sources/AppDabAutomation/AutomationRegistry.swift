@@ -67,6 +67,9 @@ public struct AutomationRegistry: Sendable {
                 AnyAutomationAction(GetCustomerReviewAction.self),
                 AnyAutomationAction(ListTestFlightScreenshotFeedbackAction.self),
                 AnyAutomationAction(GetTestFlightScreenshotFeedbackAction.self),
+                AnyAutomationAction(ListTestFlightCrashFeedbackAction.self),
+                AnyAutomationAction(GetTestFlightCrashFeedbackAction.self),
+                AnyAutomationAction(GetTestFlightCrashLogAction.self),
             ])
         } catch {
             preconditionFailure("Invalid standard automation registry: \(error.localizedDescription)")

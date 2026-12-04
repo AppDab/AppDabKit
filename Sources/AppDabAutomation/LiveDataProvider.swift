@@ -179,6 +179,13 @@ public struct ServiceAutomationDataProvider: AutomationDataProviding {
         return service
     }
 
+    public func testFlightCrashFeedback() throws -> any TestFlightCrashFeedbackServing {
+        guard let service = services.testFlightCrashFeedbackService else {
+            throw ServiceError.upstream("TestFlight crash feedback is unavailable for these services.")
+        }
+        return service
+    }
+
     public func listCustomerReviews(accountID: String, appID: String, pagination: PaginationRequest) async throws -> ReviewList {
         try await services.customerReviewService.listCustomerReviews(accountID: accountID, appID: appID, pagination: pagination)
     }

@@ -42,7 +42,13 @@ public struct TestFlightCrashFeedbackList: Codable, Equatable, Sendable {
     }
 }
 
-public struct TestFlightCrashFeedbackService: Sendable {
+public protocol TestFlightCrashFeedbackServing: Sendable {
+    func listSubmissions(accountID: String, appID: String, pagination: PaginationRequest) async throws -> TestFlightCrashFeedbackList
+    func getSubmission(accountID: String, appID: String, submissionID: String) async throws -> TestFlightCrashFeedback
+    func getCrashLog(accountID: String, appID: String, submissionID: String) async throws -> String?
+}
+
+public struct TestFlightCrashFeedbackService: TestFlightCrashFeedbackServing {
     private let accountProvider: any APIKeyProviding
 
     public init(accountProvider: any APIKeyProviding) {

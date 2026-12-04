@@ -55,9 +55,19 @@ struct AutomationActionCatalogTests {
             .listBetaTesters, .inviteBetaTester, .sendBetaTesterInvitation,
             .createAppVersion, .listCustomerReviews, .getCustomerReview,
             .listTestFlightScreenshotFeedback, .getTestFlightScreenshotFeedback,
+            .listTestFlightCrashFeedback, .getTestFlightCrashFeedback, .getTestFlightCrashLog,
         ])
         #expect(descriptors.allSatisfy { $0.safety == (writes.contains($0.id) ? .write : .read) })
         #expect(AutomationActionCatalog.descriptor(named: "list_apps")?.outputType == "apps")
+    }
+
+    @Test(arguments: [AutomationActionID.getTestFlightCrashFeedback, .getTestFlightCrashLog])
+    func crashDetailActionsRequireAppScope(actionID: AutomationActionID) {
+        let descriptor = AutomationActionCatalog.descriptor(for: actionID)
+        #expect(descriptor?.inputSchema.objectValue?["required"]?.arrayValue == [.string("accountID"), .string("appID"), .string("submissionID")])
+        #expect(throws: AutomationActionError.self) {
+            try GetTestFlightCrashFeedbackInput(arguments: ["accountID": .string("account"), "submissionID": .string("report")])
+        }
     }
 
     @Test func appListDescriptorRequiresAccountId() {

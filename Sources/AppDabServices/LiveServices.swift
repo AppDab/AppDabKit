@@ -15,6 +15,7 @@ public struct LiveServices: ServiceProviding {
     public let betaAppTestingService: any BetaAppTestingServing
     public let customerReviewService: any CustomerReviewServing
     public let testFlightScreenshotFeedbackService: (any TestFlightScreenshotFeedbackServing)?
+    public let testFlightCrashFeedbackService: (any TestFlightCrashFeedbackServing)?
 
     /// Creates the live services using an account provider that also supplies API keys.
     public init(accountProvider: some AccountProviding & APIKeyProviding) {
@@ -30,6 +31,7 @@ public struct LiveServices: ServiceProviding {
         betaAppTestingService = BetaAppTestingService(accountProvider: accountProvider)
         customerReviewService = CustomerReviewService(accountProvider: accountProvider)
         testFlightScreenshotFeedbackService = TestFlightScreenshotFeedbackService(accountProvider: accountProvider)
+        testFlightCrashFeedbackService = TestFlightCrashFeedbackService(accountProvider: accountProvider)
     }
 
     /// Creates the service collection from explicit service implementations.
@@ -48,6 +50,7 @@ public struct LiveServices: ServiceProviding {
         xcodeCloudService: any XcodeCloudServing,
         versionMediaService: any VersionMediaServing = UnavailableVersionMediaService(),
         testFlightScreenshotFeedbackService: (any TestFlightScreenshotFeedbackServing)? = nil,
+        testFlightCrashFeedbackService: (any TestFlightCrashFeedbackServing)? = nil,
     ) {
         self.versionMediaService = versionMediaService
         self.accountProvider = accountProvider
@@ -60,6 +63,7 @@ public struct LiveServices: ServiceProviding {
         self.betaAppTestingService = betaAppTestingService
         self.customerReviewService = customerReviewService
         self.testFlightScreenshotFeedbackService = testFlightScreenshotFeedbackService
+        self.testFlightCrashFeedbackService = testFlightCrashFeedbackService
         self.xcodeCloudService = xcodeCloudService
     }
 }
