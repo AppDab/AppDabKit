@@ -42,6 +42,9 @@ public struct AutomationActionID: RawRepresentable, Codable, Equatable, Hashable
     public static let getCustomerReview = AutomationActionID(rawValue: "get_customer_review")
     public static let listTestFlightScreenshotFeedback = AutomationActionID(rawValue: "list_testflight_screenshot_feedback")
     public static let getTestFlightScreenshotFeedback = AutomationActionID(rawValue: "get_testflight_screenshot_feedback")
+    public static let listTestFlightCrashFeedback = AutomationActionID(rawValue: "list_testflight_crash_feedback")
+    public static let getTestFlightCrashFeedback = AutomationActionID(rawValue: "get_testflight_crash_feedback")
+    public static let getTestFlightCrashLog = AutomationActionID(rawValue: "get_testflight_crash_log")
 
     public static let listXcodeCloudWorkflows = AutomationActionID(rawValue: "list_xcode_cloud_workflows")
 

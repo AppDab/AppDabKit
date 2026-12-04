@@ -15,9 +15,14 @@ public protocol ServiceProviding: Sendable {
     var betaAppTestingService: any BetaAppTestingServing { get }
     var customerReviewService: any CustomerReviewServing { get }
     var testFlightScreenshotFeedbackService: (any TestFlightScreenshotFeedbackServing)? { get }
+    var testFlightCrashFeedbackService: (any TestFlightCrashFeedbackServing)? { get }
 }
 
 public extension ServiceProviding {
+    var testFlightCrashFeedbackService: (any TestFlightCrashFeedbackServing)? {
+        nil
+    }
+
     var testFlightScreenshotFeedbackService: (any TestFlightScreenshotFeedbackServing)? {
         nil
     }

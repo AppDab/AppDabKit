@@ -53,10 +53,15 @@ public protocol AutomationDataProviding: Sendable {
         version: String,
     ) async throws -> AppVersion
     func testFlightScreenshotFeedback() throws -> any TestFlightScreenshotFeedbackServing
+    func testFlightCrashFeedback() throws -> any TestFlightCrashFeedbackServing
     func listCustomerReviews(accountID: String, appID: String, pagination: PaginationRequest) async throws -> ReviewList
 }
 
 public extension AutomationDataProviding {
+    func testFlightCrashFeedback() throws -> any TestFlightCrashFeedbackServing {
+        throw ServiceError.upstream("TestFlight crash feedback is unavailable for this data provider.")
+    }
+
     func testFlightScreenshotFeedback() throws -> any TestFlightScreenshotFeedbackServing {
         throw ServiceError.upstream("TestFlight screenshot feedback is unavailable for this data provider.")
     }
