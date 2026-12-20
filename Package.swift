@@ -14,7 +14,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/MortenGregersen/AppStoreConnectKit", from: "4.2.2"),
-        .package(url: "https://github.com/MortenGregersen/Bagbutik", from: "24.3.1"),
+        .package(url: "https://github.com/MortenGregersen/Bagbutik", from: "25.0.0"),
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", exact: "1.5.0"),
     ],
     targets: [
