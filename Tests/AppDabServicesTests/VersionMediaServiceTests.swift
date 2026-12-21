@@ -303,7 +303,7 @@ struct VersionMediaServiceTests {
         #expect(list.placements.allSatisfy { $0.assetID == "a2" })
     }
 
-    @Test func rejectsForeignPlacementsMissingLocalesAndUntrustedPagination() async throws {
+    @Test func rejectsForeignPlacementsMissingLocalesAndUntrustedPagination() async {
         let api = MediaAPI()
         let service = service(api)
         await #expect(throws: ServiceError.self) { try await service.get(scope: scope, placementID: "old") }
@@ -564,7 +564,7 @@ struct VersionMediaServiceTests {
         #expect(await api.requests.filter { $0 == ("/v1/appStoreVersions/version", "GET") }.count == 3)
     }
 
-    @Test func rejectsIncompleteAndOutOfRangeUploadOperations() throws {
+    @Test func rejectsIncompleteAndOutOfRangeUploadOperations() {
         func operation(offset: Int, length: Int) -> JSONValue {
             .object(["url": .string("https://uploads.example/file"), "method": .string("PUT"), "offset": .integer(offset), "length": .integer(length)])
         }

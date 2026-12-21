@@ -22,7 +22,7 @@ struct ServiceErrorPropagationTests {
     }
 
     @Test(arguments: ["listApps", "getApp", "createVersion", "listReviews", "getReview", "verify"])
-    func servicesPreserveCancellation(operation: String) async throws {
+    func servicesPreserveCancellation(operation: String) async {
         await #expect(throws: CancellationError.self) {
             try await invoke(operation, failure: CancellationError())
         }

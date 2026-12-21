@@ -168,7 +168,7 @@ struct VersionMediaActionTests {
         #expect(FileManager.default.fileExists(atPath: file.path))
     }
 
-    @Test func rejectsUnknownArgumentsWrongTypesAndDuplicateOrdering() throws {
+    @Test func rejectsUnknownArgumentsWrongTypesAndDuplicateOrdering() {
         let arguments: [String: JSONValue] = ["accountID": .string("account"), "versionID": .string("version"), "locale": .string("en-US")]
         #expect(throws: AutomationActionError.self) { try ListScreenshotsInput(arguments: arguments.merging(["unexpected": .string("x")]) { _, new in new }) }
         #expect(throws: AutomationActionError.self) { try UploadAppPreviewInput(arguments: arguments.merging(["filePath": .string("x"), "placementGroup": .string("group"), "wait": .string("true")]) { _, new in new }) }
