@@ -27,7 +27,7 @@ struct AutomationExecutorTests {
         #expect(result.structuredContent.objectValue?["account"]?.objectValue?["accountID"] == .string("account-1"))
     }
 
-    @Test func listAppsRequiresAccountId() async throws {
+    @Test func listAppsRequiresAccountId() async {
         let executor = Executor(dataProvider: MockAutomationDataProvider())
 
         await #expect(throws: AutomationActionError.invalidArguments("Missing required argument accountID.")) {
@@ -83,7 +83,7 @@ struct AutomationExecutorTests {
         }
     }
 
-    @Test func listCustomerReviewsUsesAutomationLimitValidation() async throws {
+    @Test func listCustomerReviewsUsesAutomationLimitValidation() async {
         let executor = Executor(dataProvider: MockAutomationDataProvider())
 
         await #expect(throws: AutomationActionError.invalidLimit(500)) {
@@ -115,7 +115,7 @@ struct AutomationExecutorTests {
         #expect(review?["response"]?.objectValue?["responseBody"] == .string("Thank you!"))
     }
 
-    @Test func listAppsUsesSharedLimitValidation() async throws {
+    @Test func listAppsUsesSharedLimitValidation() async {
         let executor = Executor(dataProvider: MockAutomationDataProvider())
 
         await #expect(throws: AutomationActionError.invalidLimit(0)) {

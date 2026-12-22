@@ -23,7 +23,7 @@ struct XcodeCloudActionTests {
         #expect(try !AutomationRegistry.standard.action(for: .startXcodeCloudBuild).supportsGuardedMutation)
     }
 
-    @Test func rejectsGuardedModesWithoutStartingABuild() async throws {
+    @Test func rejectsGuardedModesWithoutStartingABuild() async {
         let provider = XcodeCloudDataProvider()
         for mode: AutomationExecutionMode in [.preview, .commit, .reconcile] {
             await #expect(throws: AutomationExecutionError.unsupportedExecutionMode(action: "start_xcode_cloud_build", mode: mode)) {
@@ -33,7 +33,7 @@ struct XcodeCloudActionTests {
         #expect(await provider.startRequests.isEmpty)
     }
 
-    @Test func rejectsDisabledWorkflowAndForeignOrDeletedReference() async throws {
+    @Test func rejectsDisabledWorkflowAndForeignOrDeletedReference() async {
         let provider = XcodeCloudDataProvider()
         await provider.setWorkflow(.init(workflowID: "workflow-1", name: "Disabled", isEnabled: false))
         await #expect(throws: AutomationActionError.self) { try await executor(provider).execute(StartXcodeCloudBuildAction.self, input: input) }
@@ -48,7 +48,7 @@ struct XcodeCloudActionTests {
         #expect(await provider.startRequests.isEmpty)
     }
 
-    @Test func lostStartResponseIsPropagatedWithoutAutomaticallyRetrying() async throws {
+    @Test func lostStartResponseIsPropagatedWithoutAutomaticallyRetrying() async {
         let provider = XcodeCloudDataProvider(loseResponse: true)
         await #expect(throws: AutomationActionError.upstream("The build response was lost.")) {
             try await executor(provider).execute(StartXcodeCloudBuildAction.self, input: input)
